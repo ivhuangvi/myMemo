@@ -125,7 +125,7 @@ main{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
 <input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="impf" accept=".json" hidden>
 <script>
 /* ===== 雲端同步（Firebase，選用）：把 Firebase 主控台給的設定貼進來即可啟用；留空則維持純本機模式 ===== */
-const FB_CONFIG={apiKey:'',authDomain:'',projectId:'',appId:''};
+const FB_CONFIG={apiKey:'AIzaSyBTEy4tx5aYcKeDRYzQ02SVE0gRsuPd5lg',authDomain:'mymemo-f0d2f.firebaseapp.com',projectId:'mymemo-f0d2f',appId:'1:172262794800:web:09c8bf5c24841d5ab12ff5'};
 const FB_V='10.14.1'; /* Firebase JS SDK 版本，可依官方文件更新 */
 const $=s=>document.querySelector(s),KEY='memos-v1';
 const IC={list:'<path d="M4 6h16M4 12h16M4 18h10"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',dots:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',quote:'<path d="M6 17v-5a4 4 0 014-4M15 17v-5a4 4 0 014-4"/>',hash:'<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',pin:'<path d="M9 3h6l-1 6 3 3H7l3-3zM12 12v9"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',left:'<path d="M15 5l-7 7 7 7"/>',chk:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',code:'<path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/>',bold:'<path d="M7 5h6a3.5 3.5 0 010 7H7zM7 12h7a3.5 3.5 0 010 7H7z"/>'};
