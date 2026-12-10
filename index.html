@@ -23,9 +23,9 @@ aside{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);b
 .search,.pq{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .calh{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 6px}.calh b{font-size:14px}.calh button{padding:0 9px;color:var(--mute);font-size:18px}
 .mc{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12.5px}.mc i{font-style:normal;color:var(--mute);padding:2px 0}
-.mc button{aspect-ratio:1;padding:0;border-radius:6px}.mc .o{color:var(--mute);opacity:.5}
+.mc button{aspect-ratio:1;padding:0;margin:.5px;border-radius:6px}.mc .o{color:var(--mute);opacity:.5}
 .l1{background:var(--l1)}.l2{background:var(--l2)}.l3{background:var(--l3);color:#fff}
-.mc .h1{background:color-mix(in srgb,var(--acc) 20%,transparent)}.mc .h2{background:color-mix(in srgb,var(--acc) 50%,transparent)}.mc .h3{background:var(--acc);color:var(--onacc)}.mc .today{box-shadow:inset 0 0 0 1px var(--mute)}.mc .sel{outline:1px solid var(--ink);outline-offset:0}
+.mc .h1{background:color-mix(in srgb,var(--acc) 10%,transparent)}.mc .h2{background:color-mix(in srgb,var(--acc) 20%,transparent)}.mc .h3{background:color-mix(in srgb,var(--acc) 30%,transparent)}.mc .today{box-shadow:inset 0 0 0 1px var(--mute)}.mc .sel{background:var(--acc);color:var(--onacc);outline:0}
 #st{display:flex;gap:4px}#st button{flex:1;padding:4px 6px;font-size:13px;color:var(--mute);border:1px solid var(--line)}#st .on{background:var(--accbg);color:var(--ink);font-weight:600}
 .th2{display:flex;justify-content:space-between;align-items:center;padding:0 6px;color:var(--mute);font-size:13px;margin-bottom:-6px}
 #tags{flex:1;min-height:90px;overflow-y:auto}
@@ -127,7 +127,7 @@ main{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
 <input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="impf" accept=".json" hidden>
 <script>
 /* ===== 雲端同步（Firebase，選用）：把 Firebase 主控台給的設定貼進來即可啟用；留空則維持純本機模式 ===== */
-const FB_CONFIG={apiKey:'AIzaSyBTEy4tx5aYcKeDRYzQ02SVE0gRsuPd5lg',authDomain:'mymemo-f0d2f.firebaseapp.com',projectId:'mymemo-f0d2f',appId:'1:172262794800:web:09c8bf5c24841d5ab12ff5'};
+const FB_CONFIG={apiKey:'',authDomain:'',projectId:'',appId:''};
 const FB_V='10.14.1'; /* Firebase JS SDK 版本，可依官方文件更新 */
 const $=s=>document.querySelector(s),KEY='memos-v1';
 const IC={list:'<path d="M4 6h16M4 12h16M4 18h10"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',dots:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',quote:'<path d="M6 17v-5a4 4 0 014-4M15 17v-5a4 4 0 014-4"/>',hash:'<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',pin:'<path d="M9 3h6l-1 6 3 3H7l3-3zM12 12v9"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',left:'<path d="M15 5l-7 7 7 7"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',chk:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',code:'<path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/>',bold:'<path d="M7 5h6a3.5 3.5 0 010 7H7zM7 12h7a3.5 3.5 0 010 7H7z"/>'};
@@ -248,7 +248,7 @@ function miniCal(live){const y=cal.getFullYear(),mo=cal.getMonth(),cnt={};live.f
 let h=`<div class="calh"><b>${y}年${mo+1}月</b><span><button data-a="pm" aria-label="上個月">‹</button><button data-a="nm" aria-label="下個月">›</button></span></div><div class="mc">`+'日一二三四五六'.split('').map(d=>`<i>${d}</i>`).join('');
 const f=new Date(y,mo,1).getDay(),td=dk(Date.now());
 for(let i=0;i<Math.ceil((f+new Date(y,mo+1,0).getDate())/7)*7;i++){const d=new Date(y,mo,1-f+i),k=dk(d),c=cnt[k]||0;
-h+=`<button data-date="${k}" class="${c?'h'+(c>10?3:c>5?2:1):''} ${d.getMonth()!==mo?'o':''} ${k===td?'today':''} ${k===F.date?'sel':''}" title="${c} 則">${d.getDate()}</button>`}
+h+=`<button data-date="${k}" class="${c?'h'+(c>10?3:c>3?2:1):''} ${d.getMonth()!==mo?'o':''} ${k===td?'today':''} ${k===F.date?'sel':''}" title="${c} 則">${d.getDate()}</button>`}
 return h+'</div>'}
 function renderSide(){const top=S.memos.filter(m=>!m.parent),live=top.filter(m=>!m.archived);
 $('#tools').innerHTML=`<button class="seg ${F.page==='list'?'on':''}" data-page="list">${ic('list')} 時間軸</button><button class="seg ${F.page==='cal'?'on':''}" data-page="cal">${ic('cal')} 日曆</button><span class="sp"></span><button class="ib" data-a="search" aria-label="搜尋">${ic('search')}</button>`;
