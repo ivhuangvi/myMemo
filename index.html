@@ -46,7 +46,7 @@ main{padding:20px 20px 96px;max-width:760px;width:100%;margin:0 auto}main.wide{m
 .rc{display:flex;align-items:center;gap:6px;background:var(--sub);border-left:3px solid var(--l3);border-radius:6px;padding:3px 6px 3px 10px;margin-top:6px;font-size:13px;color:var(--mute)}.rc .ib{width:24px;height:24px}.ib.tdy{width:auto}.tgs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.rc span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px;color:var(--mute);font-size:13px}.hd b{color:var(--ink);font-size:14px}.hd .pin{color:var(--link);display:inline-flex}
 .qt{display:block;background:var(--sub);border-left:3px solid var(--l3);border-radius:6px;padding:4px 10px;margin:4px 0;font-size:13px;color:var(--mute);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qt:hover{color:var(--ink)}.qt small{margin-right:6px}
-.body{overflow-wrap:anywhere}.body p{margin:.3em 0}.body h1,.body h2,.body h3{margin:.6em 0 .2em;line-height:1.35}.body h1{font-size:1.4em}.body h2{font-size:1.2em}.body h3{font-size:1.05em}
+.body{overflow-wrap:anywhere}.body p{margin:0;white-space:pre-wrap}.body p.e{min-height:1.65em}.body h1,.body h2,.body h3{margin:.6em 0 .2em;line-height:1.35}.body h1{font-size:1.4em}.body h2{font-size:1.2em}.body h3{font-size:1.05em}
 .body ul,.body ol{margin:.3em 0;padding-left:1.4em}.body .tasks{list-style:none;padding-left:.2em}.body .done{text-decoration:line-through;color:var(--mute)}
 .body code{background:var(--accbg);padding:1px 5px;border-radius:4px;font-size:.9em}.body pre{background:var(--accbg);padding:10px 12px;border-radius:8px;overflow:auto}.body pre code{padding:0;background:none}
 .body blockquote{margin:.4em 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
@@ -127,7 +127,7 @@ main{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
 <input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="impf" accept=".json" hidden>
 <script>
 /* ===== 雲端同步（Firebase，選用）：把 Firebase 主控台給的設定貼進來即可啟用；留空則維持純本機模式 ===== */
-const FB_CONFIG={apiKey:'AIzaSyBTEy4tx5aYcKeDRYzQ02SVE0gRsuPd5lg',authDomain:'mymemo-f0d2f.firebaseapp.com',projectId:'mymemo-f0d2f',appId:'1:172262794800:web:09c8bf5c24841d5ab12ff5'};
+const FB_CONFIG={apiKey:'',authDomain:'',projectId:'',appId:''};
 const FB_V='10.14.1'; /* Firebase JS SDK 版本，可依官方文件更新 */
 const $=s=>document.querySelector(s),KEY='memos-v1';
 const IC={list:'<path d="M4 6h16M4 12h16M4 18h10"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',dots:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',quote:'<path d="M6 17v-5a4 4 0 014-4M15 17v-5a4 4 0 014-4"/>',hash:'<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',pin:'<path d="M9 3h6l-1 6 3 3H7l3-3zM12 12v9"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',left:'<path d="M15 5l-7 7 7 7"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',chk:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',code:'<path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/>',bold:'<path d="M7 5h6a3.5 3.5 0 010 7H7zM7 12h7a3.5 3.5 0 010 7H7z"/>'};
@@ -221,7 +221,7 @@ s=s.replace(/`([^`]+)`/g,(_,c)=>keep('<code>'+c+'</code>'))
 .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g,(_,t,u)=>A(u,inl(t)))
 .replace(/(^|[\s(（]|&lt;)((?:https?:\/\/|www\.)[^\s)\u0080-\uffff]+)/g,(_,a,u)=>{const m=u.match(/(?:&gt;|[.,;:!?])+$/),b=a==='&lt;'&&m&&m[0].startsWith('&gt;');let tail=m?m[0]:'';if(tail)u=u.slice(0,-tail.length);if(b){a='';tail=tail.slice(4)}return a+A(u,u)+tail});
 return s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*\s][^*]*)\*/g,'<i>$1</i>').replace(/~~([^~]+)~~/g,'<s>$1</s>').replace(/(^|\s)#([^\s#]+)/g,'$1<a class="tag" data-tag="$2">#$2</a>').replace(/\u0000(\d+)\u0000/g,(_,i)=>K[i])}
-function mdt(t){let f=0;const c=t.split('\n').map(l=>{if(/^```/.test(l)){f=!f;return l}return f?l:l.split(/(`[^`]*`)/).map((x,i)=>i%2?x:x.replace(/(^|\s)#[^\s#]+/g,'$1')).join('')}).join('\n'),tg=tagsOf(t);
+function mdt(t){let f=0;const c=t.split('\n').map(l=>{if(/^```/.test(l)){f=!f;return l}if(f)return l;const o=l.split(/(`[^`]*`)/).map((x,i)=>i%2?x:x.replace(/(^|\s)#[^\s#]+/g,'$1')).join('');return l.trim()&&!o.trim()?null:o}).filter(x=>x!==null).join('\n').replace(/\s+$/,''),tg=tagsOf(t);
 return md(c)+(tg.length?`<div class="tgs">${tg.map(k=>`<a class="tag" data-tag="${esc(k)}">#${esc(k)}</a>`).join('')}</div>`:'')}
 function md(t){const L=t.split('\n');let o='',list=null;const cl=()=>{if(list){o+='</'+list+'>';list=null}};
 for(let n=0;n<L.length;n++){let l=L[n],m;
@@ -233,7 +233,7 @@ if(m=l.match(/^\d+\. (.*)/)){if(list!=='ol'){cl();o+='<ol>';list='ol'}o+='<li>'+
 cl();
 if(m=l.match(/^(#{1,3}) (.*)/)){o+=`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`;continue}
 if(m=l.match(/^&gt; ?(.*)/)){o+='<blockquote>'+inl(m[1])+'</blockquote>';continue}
-if(l.trim())o+='<p>'+inl(l)+'</p>'}
+o+=l.trim()?'<p>'+inl(l)+'</p>':'<p class="e"></p>'}
 cl();return o}
 /* ---- data views ---- */
 function visible(){const q=F.q.toLowerCase();let a=S.memos.filter(m=>!m.parent&&(F.view==='archived'?m.archived:!m.archived));
